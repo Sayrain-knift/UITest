@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 选中状态显示 center3 -->
+    <item android:state_selected="true" android:drawable="@drawable/center3" />
+    <!-- 按下（切换）状态显示 center2 -->
+    <item android:state_pressed="true" android:drawable="@drawable/center2" />
+    <!-- 默认/未选中状态显示 center1 -->
+    <item android:drawable="@drawable/center1" />
+</selector>

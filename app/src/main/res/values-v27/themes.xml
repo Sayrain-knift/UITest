@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.UITest" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 允许内容延伸到刘海屏区域 -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <!-- 确保状态栏和导航栏完全透明 -->
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <!-- 禁用所有 Activity 过渡动画 -->
+        <item name="android:windowAnimationStyle">@style/Animation.NoAnimation</item>
+    </style>
+
+
+</resources>
