@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-<!--开始泊入-->
+
+
     <View
         android:id="@+id/start"
         android:layout_width="380px"
@@ -20,7 +21,7 @@
         android:id="@+id/text_start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="开始泊入"
+        android:text="开始泊车"
         android:textSize="42px"
         android:textColor="@color/white"
         android:fontFamily="sans-serif"
@@ -29,7 +30,7 @@
         app:layout_constraintEnd_toEndOf="@id/start"
         app:layout_constraintBottom_toBottomOf="@id/start"/>
     <TextView
-        android:id="@+id/Tutorial"
+        android:id="@+id/tutorial"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="车尾泊入，踩住刹车点击开始"
@@ -38,161 +39,39 @@
         app:layout_constraintTop_toBottomOf="@id/start"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
-<!--行车辅助-->
-    <View
+    <com.example.uitest.widget.DashboardOptionView
         android:id="@+id/callback"
         android:layout_width="108px"
         android:layout_height="108px"
-        android:background="@drawable/bg_white_rounded_8px"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="50px"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="40px"/>
-    <androidx.constraintlayout.helper.widget.Flow
-        android:id="@+id/callback_flow"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:flow_verticalGap="8px"
-        app:constraint_referenced_ids="img_callback,text_callback"
-        app:layout_constraintStart_toStartOf="@id/callback"
-        app:layout_constraintBottom_toBottomOf="@id/callback"
-        app:layout_constraintEnd_toEndOf="@id/callback"
-        app:layout_constraintTop_toTopOf="@id/callback"/>
-    <ImageView
-        android:id="@+id/img_callback"
-        android:layout_width="44px"
-        android:layout_height="44px"
-        android:src="@drawable/bg_speed_limit"/>
-    <TextView
-        android:id="@+id/text_callback"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="行车辅助"
-        android:textSize="24px"
-        android:fontFamily="sans-serif"/>
+        android:layout_marginStart="50px"
+        android:layout_marginBottom="40px"
+        app:itemIcon="@drawable/bg_speed_limit"
+        app:itemText="行车辅助"/>
 
 <!--中间实现一屏多态-->
-    <View
+    <com.example.uitest.widget.CameraDirectionView
         android:id="@+id/cameraDirection"
         android:layout_width="380px"
         android:layout_height="108px"
-        android:background="@drawable/bg_white_rounded_8px"
+        android:layout_marginBottom="40px"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="40px"/>
-        <!--靠左-->
-        <androidx.constraintlayout.helper.widget.Flow
-            android:id="@+id/left"
-            android:layout_width="122px"
-            android:layout_height="98px"
-            android:orientation="vertical"
-            app:flow_verticalGap="8px"
-            android:background="@drawable/bg_center_selector"
-            app:constraint_referenced_ids="img_left,text_left"
-            app:layout_constraintEnd_toStartOf="@id/center"
-            app:layout_constraintTop_toTopOf="@id/cameraDirection"
-            app:layout_constraintBottom_toBottomOf="@id/cameraDirection"/>
-        <ImageView
-            android:id="@+id/img_left"
-            android:layout_width="44px"
-            android:layout_height="44px"
-            android:src="@drawable/left_icon_selector"/>
-        <TextView
-            android:id="@+id/text_left"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="靠左"
-            android:textSize="24px"
-            android:textColor="@color/center_text_color"
-            android:fontFamily="sans-serif"/>
-        <!--居中-->
-        <androidx.constraintlayout.helper.widget.Flow
-            android:id="@+id/center"
-            android:layout_width="122px"
-            android:layout_height="98px"
-            android:orientation="vertical"
-            app:flow_verticalGap="8px"
-            android:background="@drawable/bg_center_selector"
-            app:constraint_referenced_ids="img_center,text_center"
-            app:layout_constraintStart_toStartOf="@id/cameraDirection"
-            app:layout_constraintEnd_toEndOf="@id/cameraDirection"
-            app:layout_constraintTop_toTopOf="@id/cameraDirection"
-            app:layout_constraintBottom_toBottomOf="@id/cameraDirection"/>
-        <ImageView
-            android:id="@+id/img_center"
-            android:layout_width="44px"
-            android:layout_height="44px"
-            android:src="@drawable/center_icon_selector"/>
-        <TextView
-            android:id="@+id/text_center"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="居中"
-            android:textSize="24px"
-            android:textColor="@color/center_text_color"
-            android:fontFamily="sans-serif"/>
-        <!--靠右-->
-        <androidx.constraintlayout.helper.widget.Flow
-            android:id="@+id/right"
-            android:layout_width="122px"
-            android:layout_height="98px"
-            android:orientation="vertical"
-            app:flow_verticalGap="8px"
-            android:background="@drawable/bg_center_selector"
-            app:constraint_referenced_ids="img_right,text_right"
-            app:layout_constraintStart_toEndOf="@id/center"
-            app:layout_constraintTop_toTopOf="@id/cameraDirection"
-            app:layout_constraintBottom_toBottomOf="@id/cameraDirection"/>
-        <ImageView
-            android:id="@+id/img_right"
-            android:layout_width="44px"
-            android:layout_height="44px"
-            android:src="@drawable/right_icon_selector"/>
-        <TextView
-            android:id="@+id/text_right"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="靠右"
-            android:textSize="24px"
-            android:textColor="@color/center_text_color"
-            android:fontFamily="sans-serif"/>
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
 <!--反馈-->
-    <View
+    <com.example.uitest.widget.DashboardOptionView
         android:id="@+id/feedback2"
         android:layout_width="108px"
         android:layout_height="108px"
-        android:background="@drawable/bg_white_rounded_8px"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="50px"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="40px"/>
-    <androidx.constraintlayout.helper.widget.Flow
-        android:id="@+id/feedback2_flow"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:flow_verticalGap="8px"
-        app:constraint_referenced_ids="img_feedback2,text_feedback2"
-        app:layout_constraintStart_toStartOf="@id/feedback2"
-        app:layout_constraintBottom_toBottomOf="@id/feedback2"
-        app:layout_constraintEnd_toEndOf="@id/feedback2"
-        app:layout_constraintTop_toTopOf="@id/feedback2"/>
-    <ImageView
-        android:id="@+id/img_feedback2"
-        android:layout_width="44px"
-        android:layout_height="44px"
-        android:src="@drawable/bg_speed_limit"/>
-    <TextView
-        android:id="@+id/text_feedback2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="反馈"
-        android:textSize="24px"
-        android:fontFamily="sans-serif"/>
+        android:layout_marginBottom="40px"
+        app:itemText="反馈"
+        app:itemIcon="@drawable/bg_speed_limit"/>
+
 
 
 

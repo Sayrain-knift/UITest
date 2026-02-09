@@ -1,5 +1,6 @@
 package com.example.uitest.ui
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -10,7 +11,7 @@ import androidx.fragment.app.commit
 import com.example.uitest.R
 import com.example.uitest.databinding.ActivityMainBinding
 import com.example.uitest.view.UpFragment
-import com.example.uitest.view.downFragment
+import com.example.uitest.view.DownFragment
 
 private val MainActivity.isImmersiveMode: Boolean get() = true
 
@@ -32,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         applyImmersiveState()
     }
 
+    @SuppressLint("SuspiciousIndentation")
     private fun applyImmersiveState() {
       val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
            if (isImmersiveMode) {
@@ -59,7 +61,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadDownFragment(){
         supportFragmentManager.commit{
-            add(R.id.downScope, downFragment())
+            add(R.id.downScope, DownFragment())
         }
     }
 }

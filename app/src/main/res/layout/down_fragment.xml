@@ -3,78 +3,31 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    
-    <View
-        android:id="@+id/toSecond"
+
+    <!--使用自定义组件来控制“行车辅助”布局-->
+    <com.example.uitest.widget.DashboardOptionView
+        android:id="@+id/btn_parking"
         android:layout_width="108px"
         android:layout_height="108px"
-        android:background="@drawable/bg_white_rounded_8px_selector"
-        app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="100px"
-        app:layout_constraintBottom_toBottomOf="parent"
         android:layout_marginBottom="32px"
-        android:clickable="true"
-        android:focusable="true"/>
-    <androidx.constraintlayout.helper.widget.Flow
-        android:id="@+id/left_flow"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:flow_verticalGap="8px"
-        app:constraint_referenced_ids="img_toSecond,text_toSecond"
-        app:layout_constraintStart_toStartOf="@id/toSecond"
-        app:layout_constraintEnd_toEndOf="@id/toSecond"
-        app:layout_constraintBottom_toBottomOf="@id/toSecond"
-        app:layout_constraintTop_toTopOf="@id/toSecond"/>
-    <ImageView
-        android:id="@+id/img_toSecond"
-        android:layout_width="44px"
-        android:layout_height="44px"
-        android:src="@drawable/bg_speed_limit" />
-    <TextView
-        android:id="@+id/text_toSecond"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="泊车辅助"
-        android:textSize="24px"
-        android:includeFontPadding="false"
-        android:fontFamily="sans-serif" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+
+        app:itemIcon="@drawable/bg_speed_limit"
+        app:itemText="泊车辅助"/>
     
-    <View
-        android:id="@+id/feedback1"
+    <com.example.uitest.widget.DashboardOptionView
+        android:id="@+id/btn_feedback"
         android:layout_width="108px"
         android:layout_height="108px"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="@drawable/bg_white_rounded_8px_selector"
-        app:layout_constraintTop_toTopOf="@id/toSecond"
-        app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="100px"
+        android:layout_marginBottom="40px"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="40px"/>
-    <androidx.constraintlayout.helper.widget.Flow
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:flow_verticalGap="8px"
-        app:constraint_referenced_ids="img_feedback,text_feedback"
-        app:layout_constraintStart_toStartOf="@id/feedback1"
-        app:layout_constraintBottom_toBottomOf="@id/feedback1"
-        app:layout_constraintEnd_toEndOf="@id/feedback1"
-        app:layout_constraintTop_toTopOf="@id/feedback1"/>
-    <ImageView
-        android:id="@+id/img_feedback"
-        android:layout_width="44px"
-        android:layout_height="44px"
-        android:src="@drawable/bg_speed_limit"/>
-    <TextView
-        android:id="@+id/text_feedback"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="反馈"
-        android:textSize="24px"
-        android:includeFontPadding="false"
-        android:fontFamily="sans-serif"/>
+        app:layout_constraintTop_toTopOf="@id/btn_parking"
+        app:itemText="反馈"
+        app:itemIcon="@drawable/bg_speed_limit"/>
 
 
 
